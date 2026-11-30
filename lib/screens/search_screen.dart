@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../models/meal.dart';
 import '../services/meal_api.dart';
@@ -26,7 +27,6 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   void initState() {
     super.initState();
-
     controller.text = widget.initialQuery;
 
     if (widget.initialQuery.isNotEmpty) {
@@ -49,7 +49,20 @@ class _SearchScreenState extends State<SearchScreen> {
     });
 
     try {
-      meals = await api.searchMeals(query.trim());
+      final nameResults = await api.searchMeals(query.trim());
+      final categoryResults = await api.getMealsByCategory(query.trim());
+
+      final Map<String, Meal> combined = {};
+
+      for (final meal in nameResults) {
+        combined[meal.id] = meal;
+      }
+
+      for (final meal in categoryResults) {
+        combined[meal.id] = meal;
+      }
+
+      meals = combined.values.toList();
     } catch (e) {
       meals = [];
     }
@@ -83,7 +96,7 @@ class _SearchScreenState extends State<SearchScreen> {
               controller: controller,
               onSubmitted: search,
               decoration: InputDecoration(
-                hintText: 'Enter a meal name',
+                hintText: 'Enter a meal name or category',
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.clear),
@@ -98,7 +111,6 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ),
-
           if (loading)
             const CircularProgressIndicator()
           else if (!searched)
