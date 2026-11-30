@@ -5,6 +5,7 @@ import '../services/meal_api.dart';
 import 'meal_list_screen.dart';
 import 'search_screen.dart';
 import 'favorites_screen.dart';
+import 'about_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -163,10 +164,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ? homeContent()
           : selectedIndex == 1
               ? const SearchScreen()
-              : const FavoritesScreen(),
+              : selectedIndex == 2
+                  ? const FavoritesScreen()
+                  : const AboutScreen(),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
         selectedItemColor: Colors.orange,
+        type: BottomNavigationBarType.fixed,
         onTap: (index) {
           setState(() {
             selectedIndex = index;
@@ -184,6 +188,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite),
             label: 'Favorites',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'About',
           ),
         ],
       ),
