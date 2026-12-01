@@ -50,7 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 110,
               width: 140,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) =>
+              errorBuilder: (_, _, _) =>
                   const Icon(Icons.restaurant, size: 50),
             ),
             const SizedBox(height: 10),
