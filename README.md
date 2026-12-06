@@ -67,6 +67,11 @@ API website: https://www.themealdb.com/api.php
 
 ## 📸 Screenshots
 ![Home Screen](assets/images/Home.png)
+![Search Screen](assets/images/search.png)
+
+![Favorites Screen](assets/images/favorites.png)
+
+![About Screen](assets/images/about.png)
 
 Screenshots of the application will be added here.
 
