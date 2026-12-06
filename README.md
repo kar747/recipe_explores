@@ -1,6 +1,6 @@
 # Recipe Explorer 🍽️
 
-**Recipe Explorer** is a Flutter application that helps users discover recipes from different food categories. It uses TheMealDB API to retrieve real recipe information and food images.
+Recipe Explorer is a Flutter application that helps users discover recipes from different food categories. It uses TheMealDB API to retrieve real recipe information and food images.
 
 ## 📱 Features
 
