@@ -68,17 +68,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void searchRecipe(String query) {
-    if (query.trim().isEmpty) return;
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => SearchScreen(initialQuery: query.trim()),
-      ),
-    );
-  }
-
   Widget homeContent() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -93,17 +82,6 @@ class _HomeScreenState extends State<HomeScreen> {
           const Text(
             'Find your favorite recipes',
             style: TextStyle(fontSize: 16, color: Colors.grey),
-          ),
-          const SizedBox(height: 20),
-          TextField(
-            onSubmitted: searchRecipe,
-            decoration: InputDecoration(
-              hintText: 'Search recipes...',
-              prefixIcon: const Icon(Icons.search),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(15),
-              ),
-            ),
           ),
           const SizedBox(height: 25),
           const Text(
