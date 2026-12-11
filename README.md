@@ -15,6 +15,7 @@ Recipe Explorer is a Flutter application that helps users discover recipes from 
 - Add and remove favorite recipes.
 - Save favorite recipes permanently using local storage.
 - About screen with developer information.
+- Dark Mode: Switch between light and dark themes.
 
 ## 🛠️ Technologies Used
 
