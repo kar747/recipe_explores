@@ -9,7 +9,14 @@ import 'favorites_screen.dart';
 import 'about_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final bool isDarkMode;
+  final ValueChanged<bool> onThemeChanged;
+
+  const HomeScreen({
+    super.key,
+    required this.isDarkMode,
+    required this.onThemeChanged,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -75,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 160,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.orange.shade50,
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(15),
         ),
         child: Column(
@@ -197,6 +204,17 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('Recipe Explorer'),
         backgroundColor: Colors.orange,
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            onPressed: () {
+              widget.onThemeChanged(!widget.isDarkMode);
+            },
+            icon: Icon(
+              widget.isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            ),
+            tooltip: widget.isDarkMode ? 'Light Mode' : 'Dark Mode',
+          ),
+        ],
       ),
       body: selectedIndex == 0
           ? homeContent()
