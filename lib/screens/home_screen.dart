@@ -158,46 +158,52 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                 fontSize: 22, 
                 fontWeight: FontWeight.bold,
+                
                 ),
               ),
             ],
           ),
           const SizedBox(height: 15),
-          FutureBuilder<List<Category>>(
-            future: categoriesFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(child: CircularProgressIndicator());
-              }
-
-              if (snapshot.hasError) {
-                return Column(
-                  children: [
-                    const Text('Failed to load categories'),
-                    ElevatedButton(
-                      onPressed: () {
-                        setState(() {
-                          categoriesFuture = mealApi.getCategories();
-                        });
-                      },
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                );
-              }
-
-              final categories = snapshot.data ?? [];
-
-              if (categories.isEmpty) {
-                return const Center(child: Text('No categories found'));
-              }
-
-              return Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: categories.map(categoryCard).toList(),
-              );
-            },
+          Column(
+            children: [
+              FutureBuilder<List<Category>>(
+                future: categoriesFuture,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+              
+                  if (snapshot.hasError) {
+                    return Column(
+                      children: [
+                        const Text('Failed to load categories'),
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              categoriesFuture = mealApi.getCategories();
+                            });
+                          },
+                          child: const Text('Retry'),
+                        ),
+                      ],
+                    );
+                  }
+              
+                  final categories = snapshot.data ?? [];
+              
+                  if (categories.isEmpty) {
+                    return const Center(child: Text('No categories found'));
+                  }
+              
+                  return Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: categories.map(categoryCard).toList(),
+                    
+                  );
+                },
+              ),
+            ],
           ),
         ],
       ),
@@ -247,6 +253,7 @@ git push origin main */
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Home',
+            
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.search),
