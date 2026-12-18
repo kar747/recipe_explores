@@ -1,0 +1,13 @@
+[1mdiff --git a/README.md b/README.md[m
+[1mindex 190d3e2..853b244 100644[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@ -66,7 +66,7 @@[m [mAPI website: https://www.themealdb.com/api.php[m
+    ```[m
+ [m
+ ## 📸 Screenshots[m
+[31m-![Home Screen](assets/images/Home.png)[m
+[32m+[m[32m![Home Screen](assets/images/Home1.png)[m
+ ![Search Screen](assets/images/search.png)[m
+ [m
+ ![Favorites Screen](assets/images/favorites.png)[m

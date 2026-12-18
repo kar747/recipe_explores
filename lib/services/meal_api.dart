@@ -4,7 +4,10 @@ import 'package:http/http.dart' as http;
 
 import '../models/category.dart';
 import '../models/meal.dart';
-
+/*git status
+git add .
+git commit -m "Update favorites screen and API service"
+git push origin main */
 class MealApi {
   static const String baseUrl =
       'https://www.themealdb.com/api/json/v1/1';

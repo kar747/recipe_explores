@@ -151,9 +151,16 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           const SizedBox(height: 25),
-          const Text(
-            'Categories',
-            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          Column(
+            children: [
+              const Text(
+                'Categories',
+                style: TextStyle(
+                fontSize: 22, 
+                fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 15),
           FutureBuilder<List<Category>>(
@@ -196,6 +203,10 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+  /*git status
+git add .
+git commit -m "Update favorites screen and API service"
+git push origin main */
 
   @override
   Widget build(BuildContext context) {
